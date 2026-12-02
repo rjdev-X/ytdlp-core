@@ -1,0 +1,13 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "ytdlp-core (interactive)",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/dist/cli.js",
+      "preLaunchTask": "ytdlp-core: setup (install + build + engine)",
+      "console": "integratedTerminal"
+    }
+  ]
+}

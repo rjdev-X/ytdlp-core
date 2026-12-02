@@ -1,0 +1,95 @@
+// Check packed ESM, CJS, TypeScript, and CLI consumers in a temporary project.
+
+import { execSync } from 'node:child_process';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+
+const root = path.resolve(import.meta.dirname, '..');
+const run = (command, cwd) =>
+  execSync(command, { cwd, stdio: ['ignore', 'pipe', 'inherit'], encoding: 'utf8' });
+
+const packed = JSON.parse(run('npm pack --json --silent', root));
+const tarball = path.join(root, packed[0].filename);
+console.log(
+  `packed ${packed[0].filename} (${packed[0].entryCount} files, ${(packed[0].size / 1024).toFixed(0)} KB)`,
+);
+const unexpected = packed[0].files
+  .map((f) => f.path)
+  // Reject unexpected package contents, including source maps.
+  .filter(
+    (p) => !/^(dist\/[^/]+\.(js|cjs|d\.ts|d\.cts)|README\.md|LICENSE|CHANGELOG\.md|package\.json)$/.test(p),
+  );
+if (unexpected.length) throw new Error(`unexpected files in tarball: ${unexpected.join(', ')}`);
+
+const dir = mkdtempSync(path.join(os.tmpdir(), 'ytdlp-core-smoke-'));
+try {
+  writeFileSync(path.join(dir, 'package.json'), JSON.stringify({ name: 'smoke', private: true }, null, 2));
+  run(`npm install --no-audit --no-fund --loglevel=error "${tarball}" typescript@6 @types/node@22`, dir);
+
+  writeFileSync(
+    path.join(dir, 'esm.mjs'),
+    `import { YtdlpCore, normalizeInput, NoSuitableFormatError, isYtdlpCoreError } from 'ytdlp-core';
+const yt = new YtdlpCore({ cacheDir: false });
+if (normalizeInput('dQw4w9WgXcQ') !== 'https://www.youtube.com/watch?v=dQw4w9WgXcQ') throw new Error('normalizeInput');
+if (!isYtdlpCoreError(new NoSuitableFormatError('x'))) throw new Error('errors');
+if (new NoSuitableFormatError('x').name !== 'NoSuitableFormatError') throw new Error('error name');
+const ff = await yt.resolveFfmpeg();
+console.log('esm ok, ffmpeg from', ff.source);
+`,
+  );
+  writeFileSync(
+    path.join(dir, 'cjs.cjs'),
+    `const { YtdlpCore, normalizeInput, selectFormats } = require('ytdlp-core');
+(async () => {
+  const yt = new YtdlpCore({ cacheDir: false });
+  if (typeof yt.download !== 'function' || typeof selectFormats !== 'function') throw new Error('exports');
+  if (!normalizeInput('dQw4w9WgXcQ').includes('watch?v=')) throw new Error('normalizeInput');
+  // Installs (and verifies the checksum of) the standalone yt-dlp for this platform, then runs it.
+  const engine = await yt.getEngine();
+  console.log('cjs ok, yt-dlp', engine.version, '(' + engine.source + ')');
+})().catch((e) => { console.error(e); process.exit(1); });
+`,
+  );
+  writeFileSync(
+    path.join(dir, 'consumer.ts'),
+    `import { YtdlpCore, type DownloadOptions, type VideoInfo, type ProgressEvent } from 'ytdlp-core';
+const options: DownloadOptions = { type: 'audio', audioFormat: 'mp3', quality: '1080p60' };
+export async function demo(url: string): Promise<VideoInfo> {
+  const yt = new YtdlpCore();
+  yt.on('progress', (p: ProgressEvent) => p.percent.toFixed(1));
+  await yt.download(url, options);
+  return yt.getInfo(url);
+}
+`,
+  );
+  for (const [moduleKind, resolution] of [
+    ['node16', 'node16'],
+    ['esnext', 'bundler'],
+  ]) {
+    writeFileSync(
+      path.join(dir, 'tsconfig.json'),
+      JSON.stringify({
+        compilerOptions: {
+          strict: true,
+          noEmit: true,
+          module: moduleKind,
+          moduleResolution: resolution,
+          target: 'es2022',
+          types: ['node'],
+        },
+        files: ['consumer.ts'],
+      }),
+    );
+    run('npx tsc -p tsconfig.json', dir);
+    console.log(`ts ok (moduleResolution ${resolution})`);
+  }
+
+  process.stdout.write(run('node esm.mjs', dir));
+  process.stdout.write(run('node cjs.cjs', dir));
+  const version = run('npx ytdlp-core --version', dir).trim();
+  console.log('bin ok:', version);
+} finally {
+  rmSync(dir, { recursive: true, force: true });
+  rmSync(tarball, { force: true });
+}

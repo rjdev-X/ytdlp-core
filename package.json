@@ -1,0 +1,131 @@
+{
+  "name": "ytdlp-core",
+  "version": "1.0.0",
+  "description": "YouTube downloader and yt-dlp wrapper for Node.js: download videos, MP3 audio, playlists and subtitles from YouTube and 1,800+ sites at any quality (144p to 8K, HDR, 120fps). Typed TypeScript API and CLI, bundled ffmpeg, no Python.",
+  "keywords": [
+    "youtube",
+    "youtube-downloader",
+    "youtube-video-downloader",
+    "download-youtube",
+    "youtube-dl",
+    "yt-dlp",
+    "ytdlp",
+    "ytdl",
+    "video-downloader",
+    "audio-downloader",
+    "youtube-to-mp3",
+    "mp3",
+    "mp4",
+    "playlist",
+    "subtitles",
+    "4k",
+    "8k",
+    "hdr",
+    "ffmpeg",
+    "cli",
+    "typescript",
+    "nodejs",
+    "tiktok",
+    "instagram",
+    "twitter",
+    "vimeo",
+    "soundcloud"
+  ],
+  "license": "MIT",
+  "author": "rjdev-X",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rjdev-X/ytdlp-core.git"
+  },
+  "homepage": "https://github.com/rjdev-X/ytdlp-core#readme",
+  "bugs": {
+    "url": "https://github.com/rjdev-X/ytdlp-core/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "ytdlp-core": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "!dist/**/*.map",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:canary": "vitest run --config vitest.canary.config.ts",
+    "check:exports": "publint && attw --pack .",
+    "smoke:pack": "node scripts/smoke-pack.mjs",
+    "prepublishOnly": "node scripts/bundle-cookies.mjs --if-present cookies && npm run build && npm run check:exports",
+    "prepare": "node scripts/setup.mjs --on-install",
+    "release": "changeset publish",
+    "bundle-cookies": "node scripts/bundle-cookies.mjs",
+    "setup": "node scripts/setup.mjs --force",
+    "start": "node scripts/setup.mjs --quiet --no-engine && node dist/cli.js"
+  },
+  "dependencies": {
+    "@clack/prompts": "^1.8.1",
+    "cac": "^7.1.0",
+    "cli-progress": "^3.12.0",
+    "picocolors": "^1.1.1"
+  },
+  "optionalDependencies": {
+    "ffmpeg-static": "^5.3.0",
+    "undici": "^8.12.3"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.5",
+    "@changesets/cli": "^3.0.3",
+    "@eslint/js": "^10.0.1",
+    "@types/cli-progress": "^3.11.6",
+    "@types/node": "^22.20.5",
+    "eslint": "^10.13.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.6.0",
+    "prettier": "^3.9.10",
+    "publint": "^0.3.25",
+    "tsup": "^9.0.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.72.0",
+    "vitest": "^5.0.5"
+  },
+  "lint-staged": {
+    "*.{ts,js,mjs,cjs}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{json,md,yml,yaml}": "prettier --write"
+  }
+}
