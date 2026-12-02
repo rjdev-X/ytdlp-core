@@ -1,6 +1,6 @@
 {
   "name": "@rjdev-x/ytdlp-core",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "YouTube downloader and yt-dlp wrapper for Node.js: download videos, MP3 audio, playlists and subtitles from YouTube and 1,800+ sites at any quality (144p to 8K, HDR, 120fps). Typed TypeScript API and CLI, bundled ffmpeg, no Python.",
   "keywords": [
     "youtube",
