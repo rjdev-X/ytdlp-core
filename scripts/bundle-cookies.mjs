@@ -131,6 +131,8 @@ function collectFiles(inputs) {
     const stat = statSync(input);
     if (stat.isDirectory()) {
       for (const name of readdirSync(input).sort()) {
+        // Skip placeholders (.gitkeep, .DS_Store) and the folder's README: they are not cookie files.
+        if (name.startsWith('.') || /^readme(\.|$)/i.test(name)) continue;
         const full = path.join(input, name);
         if (statSync(full).isFile()) files.push(full);
       }
