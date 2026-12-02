@@ -69,7 +69,7 @@ filesystems (Vercel, Lambda) ytdlp-core uses `/tmp/ytdlp-core-cache` automatical
 ytdlp-core installs a standalone yt-dlp from `github.com/yt-dlp/yt-dlp` on first use and checks its SHA-256. This fails
 when GitHub is blocked, the cache folder is read-only, or the platform has no standalone build (it needs Python
 there). Fixes: install yt-dlp yourself and put it on `PATH`, set `YTDLP_CORE_YTDLP_PATH`, route traffic with `--proxy`, or
-set `cacheDir` to a writable path. On serverless hosts run `npx ytdlp-core engine` at build time and point
+set `cacheDir` to a writable path. On serverless hosts run `npx @rjdev-x/ytdlp-core engine` at build time and point
 `YTDLP_CORE_YTDLP_PATH` at the installed binary.
 
 ## ffmpeg not found

@@ -1,5 +1,5 @@
 // npx tsx examples/ts.ts <playlist-or-channel-url>   (any site yt-dlp supports)
-import { YtdlpCore, type BatchItemResult, type DownloadOptions } from 'ytdlp-core';
+import { YtdlpCore, type BatchItemResult, type DownloadOptions } from '@rjdev-x/ytdlp-core';
 
 const playlistUrl = process.argv[2] ?? 'https://www.youtube.com/playlist?list=PL...';
 

@@ -13,12 +13,12 @@ If `node` is missing or older, follow the section for your system below. After i
 the same everywhere:
 
 ```bash
-npm install -g ytdlp-core     # installs the "ytdlp-core" command
+npm install -g @rjdev-x/ytdlp-core     # installs the "ytdlp-core" command
 ytdlp-core --version
 ytdlp-core doctor             # checks Node, ffmpeg, yt-dlp, folders and network
 ```
 
-No admin rights? Skip the global install and run it on demand: `npx ytdlp-core <link>`.
+No admin rights? Skip the global install and run it on demand: `npx @rjdev-x/ytdlp-core <link>`.
 
 ---
 
@@ -33,7 +33,7 @@ No admin rights? Skip the global install and run it on demand: `npx ytdlp-core <
 3. **Close the window and open a new one** (this loads the new PATH), then:
    ```powershell
    node --version
-   npm install -g ytdlp-core
+   npm install -g @rjdev-x/ytdlp-core
    ytdlp-core doctor
    ```
 
@@ -59,7 +59,7 @@ Handy: in PowerShell use quotes around links that contain `&`: `ytdlp-core "http
 3. Then:
    ```bash
    node --version
-   npm install -g ytdlp-core
+   npm install -g @rjdev-x/ytdlp-core
    ytdlp-core doctor
    ```
 
@@ -75,7 +75,7 @@ sudo apt-get install -y curl ca-certificates
 curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash -
 sudo apt-get install -y nodejs
 node --version
-sudo npm install -g ytdlp-core
+sudo npm install -g @rjdev-x/ytdlp-core
 ytdlp-core doctor
 ```
 
@@ -85,7 +85,7 @@ Option B: nvm (no `sudo`, easiest to update):
 curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.1/install.sh | bash
 # close and reopen the terminal, then:
 nvm install 22
-npm install -g ytdlp-core
+npm install -g @rjdev-x/ytdlp-core
 ytdlp-core doctor
 ```
 
@@ -95,21 +95,21 @@ The default Ubuntu/Debian package `nodejs` is often too old. Always check `node 
 
 ```bash
 sudo dnf install -y nodejs npm       # check the version; if it is below 22.12 use nvm (see Ubuntu, option B)
-npm install -g ytdlp-core
+npm install -g @rjdev-x/ytdlp-core
 ```
 
 ## Arch / Manjaro
 
 ```bash
 sudo pacman -S nodejs npm
-npm install -g ytdlp-core
+npm install -g @rjdev-x/ytdlp-core
 ```
 
 ## Alpine Linux (and Docker `node:alpine`)
 
 ```bash
 apk add --no-cache nodejs npm        # needs Node 22+; on older Alpine use the node:22-alpine image
-npm install -g ytdlp-core
+npm install -g @rjdev-x/ytdlp-core
 ```
 
 ytdlp-core automatically picks the musl build of yt-dlp on Alpine.
@@ -129,7 +129,7 @@ them from Windows open `\\wsl$\Ubuntu\home\<you>\downloads`.
 ```dockerfile
 FROM node:22-slim
 WORKDIR /app
-RUN npm install -g ytdlp-core
+RUN npm install -g @rjdev-x/ytdlp-core
 ENV YTDLP_CORE_CACHE_DIR=/cache
 VOLUME ["/cache", "/downloads"]
 ENTRYPOINT ["ytdlp-core", "-o", "/downloads"]
@@ -146,11 +146,11 @@ The `/cache` volume keeps yt-dlp so it is not downloaded again on every run.
 
 ```bash
 cd my-bot
-npm install ytdlp-core
+npm install @rjdev-x/ytdlp-core
 ```
 
 ```js
-import { YtdlpCore } from 'ytdlp-core'; // or: const { YtdlpCore } = require('ytdlp-core');
+import { YtdlpCore } from '@rjdev-x/ytdlp-core'; // or: const { YtdlpCore } = require('@rjdev-x/ytdlp-core');
 ```
 
 Full examples (Discord, Telegram, WhatsApp, Express): [Project and bot guide](./GUIDE.md).

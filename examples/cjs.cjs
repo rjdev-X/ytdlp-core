@@ -1,7 +1,7 @@
 // node examples/cjs.cjs <url>
 const { createWriteStream } = require('node:fs');
 const { pipeline } = require('node:stream/promises');
-const { YtdlpCore } = require('ytdlp-core');
+const { YtdlpCore } = require('@rjdev-x/ytdlp-core');
 
 async function main() {
   const url = process.argv[2] || 'https://www.youtube.com/watch?v=jNQXAC9IVRw';

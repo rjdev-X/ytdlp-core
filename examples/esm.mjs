@@ -1,5 +1,5 @@
 // node examples/esm.mjs <url>   (any site yt-dlp supports)
-import { YtdlpCore, formatBytes, isYtdlpCoreError } from 'ytdlp-core';
+import { YtdlpCore, formatBytes, isYtdlpCoreError } from '@rjdev-x/ytdlp-core';
 
 const url = process.argv[2] ?? 'https://www.youtube.com/watch?v=jNQXAC9IVRw';
 const yt = await YtdlpCore.create();

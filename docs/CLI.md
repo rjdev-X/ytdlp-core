@@ -1,7 +1,7 @@
 # CLI
 
 ```bash
-npm i -g ytdlp-core   # or: npx ytdlp-core …
+npm i -g @rjdev-x/ytdlp-core   # or: npx @rjdev-x/ytdlp-core …
 ```
 
 The first run downloads a verified standalone [yt-dlp](https://github.com/yt-dlp/yt-dlp) into ytdlp-core's cache (see

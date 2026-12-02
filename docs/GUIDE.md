@@ -1,7 +1,7 @@
 # Project and bot guide
 
 How to use every part of ytdlp-core inside your own project, bot or website. All examples use ES modules; with
-CommonJS write `const { YtdlpCore } = require('ytdlp-core')` and use `async` functions instead of top-level `await`.
+CommonJS write `const { YtdlpCore } = require('@rjdev-x/ytdlp-core')` and use `async` functions instead of top-level `await`.
 
 Contents: [1. Set up once](#1-set-up-once) · [2. Download basics](#2-download-basics) · [3. Discord](#3-discord-bot) ·
 [4. Telegram](#4-telegram-bot) · [5. WhatsApp](#5-whatsapp-bot) · [6. Web API](#6-web-api-express) ·
@@ -17,7 +17,7 @@ time, so do it at start-up, not for every request.
 
 ```js
 // ytdlp-core.js
-import { YtdlpCore } from 'ytdlp-core';
+import { YtdlpCore } from '@rjdev-x/ytdlp-core';
 
 export const yt = await YtdlpCore.create({
   // everything is optional:
@@ -279,7 +279,7 @@ For chat bots, edit one message every few seconds with the percent instead of se
 Every error has `code`, `message` and a `hint`. Turn them into friendly text:
 
 ```js
-import { isYtdlpCoreError } from 'ytdlp-core';
+import { isYtdlpCoreError } from '@rjdev-x/ytdlp-core';
 
 export function friendly(error) {
   if (!isYtdlpCoreError(error)) return 'Something went wrong. Please try again.';

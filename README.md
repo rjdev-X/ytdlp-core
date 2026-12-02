@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./docs/assets/banner.png" alt="ytdlp-core: video and audio downloader for YouTube and 1,800+ sites, powered by yt-dlp, as a CLI and a TypeScript library" width="100%">
+  <img src="https://raw.githubusercontent.com/rjdev-X/ytdlp-core/main/docs/assets/banner.png" alt="ytdlp-core: video and audio downloader for YouTube and 1,800+ sites, powered by yt-dlp, as a CLI and a TypeScript library" width="100%">
 </p>
 
 <p align="center">
@@ -58,15 +58,15 @@ Everything a site gives yt-dlp is available through `--list` (see all formats), 
 ## Quick start
 
 ```bash
-npx ytdlp-core https://youtu.be/aqz-KE-bpKQ
+npx @rjdev-x/ytdlp-core https://youtu.be/aqz-KE-bpKQ
 ```
 
 The video is saved in your current folder. More:
 
 ```bash
-npx ytdlp-core <link> -q 1080p            # choose a quality
-npx ytdlp-core <link> -f mp3              # audio only, as mp3
-npx ytdlp-core search "lofi hip hop"      # search YouTube
+npx @rjdev-x/ytdlp-core <link> -q 1080p            # choose a quality
+npx @rjdev-x/ytdlp-core <link> -f mp3              # audio only, as mp3
+npx @rjdev-x/ytdlp-core search "lofi hip hop"      # search YouTube
 ```
 
 ## Install
@@ -88,12 +88,12 @@ Then, on every system:
 
 ```bash
 node --version                 # must show v22.12 or higher
-npm install -g ytdlp-core        # installs the "ytdlp-core" command
+npm install -g @rjdev-x/ytdlp-core        # installs the "ytdlp-core" command
 ytdlp-core --version
 ytdlp-core doctor                # checks that everything works
 ```
 
-Or without installing anything globally: `npx ytdlp-core <link>`. To use it in a project: `npm install ytdlp-core`.
+Or without installing anything globally: `npx @rjdev-x/ytdlp-core <link>`. To use it in a project: `npm install @rjdev-x/ytdlp-core`.
 
 Step-by-step help for Windows PowerShell, macOS, Ubuntu, Raspberry Pi, WSL and Docker is in the
 **[Install guide](https://github.com/rjdev-X/ytdlp-core/blob/main/docs/INSTALL.md)**.
@@ -142,7 +142,7 @@ Every flag is explained in the [CLI reference](https://github.com/rjdev-X/ytdlp-
 ## Use it in your code or bot
 
 ```js
-import { YtdlpCore } from 'ytdlp-core'; // CommonJS: const { YtdlpCore } = require('ytdlp-core');
+import { YtdlpCore } from '@rjdev-x/ytdlp-core'; // CommonJS: const { YtdlpCore } = require('@rjdev-x/ytdlp-core');
 
 const yt = await YtdlpCore.create(); // 1. create it once
 const result = await yt.download('https://youtu.be/aqz-KE-bpKQ', {
@@ -207,7 +207,7 @@ yt.on('progress', (p) => console.log(`${p.stage}: ${p.percent.toFixed(0)}%`));
 Errors have a `code` and a `hint` that tells you what to try:
 
 ```js
-import { isYtdlpCoreError } from 'ytdlp-core';
+import { isYtdlpCoreError } from '@rjdev-x/ytdlp-core';
 try {
   await yt.download(link);
 } catch (e) {
@@ -323,8 +323,8 @@ More help: [Troubleshooting](https://github.com/rjdev-X/ytdlp-core/blob/main/doc
 
 ## More documentation
 
-| Document                                                                                  | What is inside                                           |
-| ----------------------------------------------------------------------------------------- | -------------------------------------------------------- |
+| Document                                                                                   | What is inside                                           |
+| ------------------------------------------------------------------------------------------ | -------------------------------------------------------- |
 | [Install guide](https://github.com/rjdev-X/ytdlp-core/blob/main/docs/INSTALL.md)           | Windows, macOS, Linux, Ubuntu, WSL, Docker, Raspberry Pi |
 | [Project and bot guide](https://github.com/rjdev-X/ytdlp-core/blob/main/docs/GUIDE.md)     | Discord, Telegram, WhatsApp, Express, queues, progress   |
 | [API reference](https://github.com/rjdev-X/ytdlp-core/blob/main/docs/API.md)               | Every function, option, type and error                   |

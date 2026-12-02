@@ -29,7 +29,7 @@ try {
 
   writeFileSync(
     path.join(dir, 'esm.mjs'),
-    `import { YtdlpCore, normalizeInput, NoSuitableFormatError, isYtdlpCoreError } from 'ytdlp-core';
+    `import { YtdlpCore, normalizeInput, NoSuitableFormatError, isYtdlpCoreError } from '@rjdev-x/ytdlp-core';
 const yt = new YtdlpCore({ cacheDir: false });
 if (normalizeInput('dQw4w9WgXcQ') !== 'https://www.youtube.com/watch?v=dQw4w9WgXcQ') throw new Error('normalizeInput');
 if (!isYtdlpCoreError(new NoSuitableFormatError('x'))) throw new Error('errors');
@@ -40,7 +40,7 @@ console.log('esm ok, ffmpeg from', ff.source);
   );
   writeFileSync(
     path.join(dir, 'cjs.cjs'),
-    `const { YtdlpCore, normalizeInput, selectFormats } = require('ytdlp-core');
+    `const { YtdlpCore, normalizeInput, selectFormats } = require('@rjdev-x/ytdlp-core');
 (async () => {
   const yt = new YtdlpCore({ cacheDir: false });
   if (typeof yt.download !== 'function' || typeof selectFormats !== 'function') throw new Error('exports');
@@ -53,7 +53,7 @@ console.log('esm ok, ffmpeg from', ff.source);
   );
   writeFileSync(
     path.join(dir, 'consumer.ts'),
-    `import { YtdlpCore, type DownloadOptions, type VideoInfo, type ProgressEvent } from 'ytdlp-core';
+    `import { YtdlpCore, type DownloadOptions, type VideoInfo, type ProgressEvent } from '@rjdev-x/ytdlp-core';
 const options: DownloadOptions = { type: 'audio', audioFormat: 'mp3', quality: '1080p60' };
 export async function demo(url: string): Promise<VideoInfo> {
   const yt = new YtdlpCore();
@@ -87,7 +87,7 @@ export async function demo(url: string): Promise<VideoInfo> {
 
   process.stdout.write(run('node esm.mjs', dir));
   process.stdout.write(run('node cjs.cjs', dir));
-  const version = run('npx ytdlp-core --version', dir).trim();
+  const version = run('npx @rjdev-x/ytdlp-core --version', dir).trim();
   console.log('bin ok:', version);
 } finally {
   rmSync(dir, { recursive: true, force: true });

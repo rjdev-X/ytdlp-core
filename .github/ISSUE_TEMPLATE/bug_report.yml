@@ -17,7 +17,7 @@ body:
   - type: textarea
     id: doctor
     attributes:
-      label: Output of `npx ytdlp-core doctor`
+      label: Output of `npx @rjdev-x/ytdlp-core doctor`
       render: text
     validations:
       required: true

@@ -1,7 +1,7 @@
 # API
 
 ```ts
-import { YtdlpCore } from 'ytdlp-core';
+import { YtdlpCore } from '@rjdev-x/ytdlp-core';
 const yt = await YtdlpCore.create(options);
 // … use it …
 await yt.close(); // removes temporary files; call it when you are done
